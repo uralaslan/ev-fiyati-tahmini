@@ -46,16 +46,21 @@ print(ham.describe().round(2))
 # ============================================================
 # 4. Özellikleri hazırlama
 # ============================================================
-X = pd.DataFrame({
-    "MedInc":     ham["median_income"],                        # medyan gelir (10.000 $)
-    "HouseAge":   ham["housing_median_age"],                   # medyan bina yaşı
-    "AveRooms":   ham["total_rooms"] / ham["households"],      # hane başına oda
-    "AveBedrms":  ham["total_bedrooms"] / ham["households"],   # hane başına yatak odası
-    "Population": ham["population"],                           # blok nüfusu
-    "AveOccup":   ham["population"] / ham["households"],       # hane başına kişi
-    "Latitude":   ham["latitude"],                             # enlem
-    "Longitude":  ham["longitude"],                            # boylam
-})
+def ozellikleri_hazirla(ham):
+    """Ham tablodan modelin kullanacağı 8 özelliği üretir."""
+    return pd.DataFrame({
+        "MedInc":     ham["median_income"],                        # medyan gelir (10.000 $)
+        "HouseAge":   ham["housing_median_age"],                   # medyan bina yaşı
+        "AveRooms":   ham["total_rooms"] / ham["households"],      # hane başına oda
+        "AveBedrms":  ham["total_bedrooms"] / ham["households"],   # hane başına yatak odası
+        "Population": ham["population"],                           # blok nüfusu
+        "AveOccup":   ham["population"] / ham["households"],       # hane başına kişi
+        "Latitude":   ham["latitude"],                             # enlem
+        "Longitude":  ham["longitude"],                            # boylam
+    })
+
+
+X = ozellikleri_hazirla(ham)
 y = ham["median_house_value"]                                  # hedef: ev değeri ($)
 print(X.describe().round(2))
 
@@ -92,13 +97,22 @@ print("Ridge için seçilen alpha:", round(modeller["Ridge"][-1].alpha_, 2))
 # ============================================================
 # 7. Karşılaştırma tablosu
 # ============================================================
+def metrikleri_hesapla(gercek, tahmin):
+    """MAE, RMSE ve R² değerlerini hesaplar."""
+    mae = mean_absolute_error(gercek, tahmin)
+    rmse = np.sqrt(mean_squared_error(gercek, tahmin))
+    r2 = r2_score(gercek, tahmin)
+    return mae, rmse, r2
+
+
 satirlar = []
 for ad, tahmin in tahminler.items():
+    mae, rmse, r2 = metrikleri_hesapla(y_test, tahmin)
     satirlar.append({
         "Model": ad,
-        "MAE ($)": mean_absolute_error(y_test, tahmin),
-        "RMSE ($)": np.sqrt(mean_squared_error(y_test, tahmin)),
-        "R² (test)": r2_score(y_test, tahmin),
+        "MAE ($)": mae,
+        "RMSE ($)": rmse,
+        "R² (test)": r2,
         "R² (eğitim)": modeller[ad].score(X_train, y_train),
     })
 

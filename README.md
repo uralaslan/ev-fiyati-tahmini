@@ -8,7 +8,7 @@ Bir bölgenin medyan ev değerini gelir, konum ve konut bilgilerinden tahmin etm
 
 ## Veri kaynağı
 California Housing verisi: 1990 ABD nüfus sayımından 20.640 mahalle bloğu.
-- Dosya: [housing.csv](https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv) (bu depoda da var)
+- Dosya: [housing.csv](https://raw.githubusercontent.com/ageron/handson-ml2/master/datasets/housing/housing.csv) (bu depoda da var, erişim tarihi: 23.12.2026)
 - Asıl kaynak: Pace, R. K. ve Barry, R. (1997). *Sparse Spatial Autoregressions*. Statistics & Probability Letters, 33(3), 291–297.
 
 Veride kişisel bilgi yoktur; satırlar kişileri değil mahalle bloklarını gösterir.
@@ -28,7 +28,7 @@ python ev_fiyati_tahmini.py
 Tablo ve grafikler `outputs/` klasörüne kaydedilir.
 
 ## Akış şeması
-![Akış şeması](akis_semasi.png)
+![Akış şeması](docs/akis_semasi.png)
 
 ## Sonuçlar
 
@@ -46,6 +46,9 @@ En etkili 5 özellik: medyan gelir, enlem, boylam, hane başına kişi, bina ya�
 
 ![En etkili 5 özellik](outputs/en_etkili_5_ozellik.png)
 
+## Emlak şirketinde kullanım
+Şirket, yeni bir portföy için ilk fiyat aralığını belirlerken bu modelden yararlanabilir. Fiyatı tahminden çok sapan ilanlar da uzman incelemesine gönderilebilir. Tahminlerin %69,3'ü gerçek değerin ±%20 içinde kaldığı için son kararı uzman vermelidir. Gerçek kullanımdan önce model güncel satış kayıtlarıyla yeniden eğitilmelidir.
+
 ## Sınırlılıklar
 1. **Eski veri:** Fiyatlar 1990 yılına aittir, bugünkü fiyatlar için doğrudan kullanılamaz.
 2. **Kesilmiş fiyatlar:** 965 blokta değer 500.001 dolarda sınırlanmıştır; bu blokların gerçek değeri bilinmiyor.
@@ -59,6 +62,6 @@ En etkili 5 özellik: medyan gelir, enlem, boylam, hane başına kişi, bina ya�
 | `ev_fiyati_tahmini.py` | Aynı kodun Python dosyası |
 | `housing.csv` | Veri |
 | `outputs/` | Kodun ürettiği tablo ve grafikler |
-| `akis_semasi.png` | Akış şeması |
+| `docs/akis_semasi.png` | Akış şeması |
 | `requirements.txt` | Gerekli kütüphaneler |
 | `NOTLAR.md` | Çalışma notları |
